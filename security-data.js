@@ -8,16 +8,47 @@
 (function (global) {
   'use strict';
 
+  const BASIC_FEATURES = Object.freeze([
+    'Full system diagnostics and optimization',
+    'Printer support and troubleshooting anytime',
+    'Support for multiple devices, including computers, printers, scanners, etc.',
+    'Advanced security monitoring',
+    'Malware and virus protection',
+    'Remote technical support for lifetime',
+    'System update and driver management',
+    'Priority technician access',
+  ]);
+
+  const STANDARD_OWN_FEATURES = Object.freeze([
+    'Virus removal',
+    'Error troubleshooting',
+    '“How-to” assistance',
+    'Software installation and configuration',
+    'Connectivity assistance',
+    'Block unwanted third-party tracking',
+    'Phishing and identity theft protection',
+  ]);
+
+  const ADVANCE_OWN_FEATURES = Object.freeze([
+    'Printers help or computer-related support',
+    'Software application usage assistance',
+    'Software configuration and installation assistance',
+    'Printer migration assistance',
+    'Printer connectivity assistance',
+    'Printer security assistance',
+  ]);
+
   const SECURITY_PLANS = Object.freeze([
     Object.freeze({
       id: 'basic',
       name: 'Basic Plan',
       currency: 'USD',
-      durationYears: 5,
+      durationYears: 10,
+      isLifetime: false,
       deviceLimit: 5,
       unlimitedDevices: false,
-      coverageShort: '5 years / up to 5 devices',
-      durationLabel: '5 Years of Support',
+      coverageShort: '10 years / up to 5 devices',
+      durationLabel: '10 Years of Support',
       devicesLabel: 'Up to 5 devices',
       originalPriceCents: 124999,
       discountPercentage: 20,
@@ -26,26 +57,18 @@
       iconType: 'shield-check',
       emphasized: false,
       buttonLabel: 'Choose Basic Plan',
-      features: Object.freeze([
-        'Full system diagnostics and optimization',
-        'Printer support and troubleshooting anytime',
-        'Support for multiple devices, including computers, printers, scanners, etc.',
-        'Advanced security monitoring',
-        'Malware and virus protection',
-        'Remote technical support for lifetime',
-        'System update and driver management',
-        'Priority technician access',
-      ]),
+      features: BASIC_FEATURES,
     }),
     Object.freeze({
       id: 'standard',
       name: 'Standard Plan',
       currency: 'USD',
-      durationYears: 10,
+      durationYears: 15,
+      isLifetime: false,
       deviceLimit: 10,
       unlimitedDevices: false,
-      coverageShort: '10 years / up to 10 devices',
-      durationLabel: '10 Years of Support',
+      coverageShort: '15 years / up to 10 devices',
+      durationLabel: '15 Years of Support',
       devicesLabel: 'Up to 10 devices',
       originalPriceCents: 199999,
       discountPercentage: 25,
@@ -54,25 +77,18 @@
       iconType: 'shield-devices',
       emphasized: true,
       buttonLabel: 'Choose Standard Plan',
-      features: Object.freeze([
-        'Virus removal',
-        'Error troubleshooting',
-        '“How-to” assistance',
-        'Software installation and configuration',
-        'Connectivity assistance',
-        'Block unwanted third-party tracking',
-        'Phishing and identity theft protection',
-      ]),
+      features: Object.freeze([...BASIC_FEATURES, ...STANDARD_OWN_FEATURES]),
     }),
     Object.freeze({
       id: 'advance',
       name: 'Advance Plan',
       currency: 'USD',
-      durationYears: 15,
+      durationYears: null,
+      isLifetime: true,
       deviceLimit: null,
       unlimitedDevices: true,
-      coverageShort: '15 years / unlimited devices',
-      durationLabel: '15 Years of Support',
+      coverageShort: 'Lifetime / unlimited devices',
+      durationLabel: 'Lifetime Support',
       devicesLabel: 'Unlimited devices',
       originalPriceCents: 399999,
       discountPercentage: 25,
@@ -81,21 +97,7 @@
       iconType: 'shield-layers',
       emphasized: false,
       buttonLabel: 'Choose Advance Plan',
-      features: Object.freeze([
-        'Printers help or computer-related support',
-        'Virus removal',
-        'Error troubleshooting',
-        '“How-to” assistance',
-        'Software installation and configuration',
-        'Connectivity assistance',
-        'Block unwanted third-party tracking',
-        'Phishing and identity theft protection',
-        'Software application usage assistance',
-        'Software configuration and installation assistance',
-        'Printer migration assistance',
-        'Printer connectivity assistance',
-        'Printer security assistance',
-      ]),
+      features: Object.freeze([...BASIC_FEATURES, ...STANDARD_OWN_FEATURES, ...ADVANCE_OWN_FEATURES]),
     }),
   ]);
 
@@ -113,7 +115,7 @@
     {
       id: 'faq-duration',
       question: 'How long does each support plan last?',
-      answer: 'Basic Plan provides 5 years of support. Standard Plan provides 10 years of support. Advance Plan provides 15 years of support.',
+      answer: 'Basic Plan provides 10 years of support. Standard Plan provides 15 years of support. Advance Plan provides lifetime support.',
     },
     {
       id: 'faq-final-price',
@@ -146,6 +148,10 @@
     }).format(cents / 100);
   }
 
+  function formatDuration(plan) {
+    return plan.isLifetime ? 'Lifetime' : `${plan.durationYears} years`;
+  }
+
   function getPlanById(planId) {
     return SECURITY_PLANS.find((plan) => plan.id === planId) || null;
   }
@@ -154,6 +160,7 @@
     plans: SECURITY_PLANS,
     faqs: SECURITY_FAQS,
     formatUsdFromCents,
+    formatDuration,
     getPlanById,
   });
 })(window);

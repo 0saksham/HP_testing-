@@ -9,7 +9,7 @@
   const data = window.HP_SECURITY_DATA;
   if (!data) return;
 
-  const { plans, faqs, formatUsdFromCents, getPlanById } = data;
+  const { plans, faqs, formatUsdFromCents, formatDuration, getPlanById } = data;
 
   /* ------------------------------------------------------------------------
      SVG Icon Helpers (matching HP crisp line icon style)
@@ -280,7 +280,7 @@
       </div>
       <div class="order-summary__row">
         <span>Coverage Duration</span>
-        <span>${plan.durationYears} years</span>
+        <span>${formatDuration(plan)}</span>
       </div>
       <div class="order-summary__row">
         <span>Device Limit</span>
@@ -328,7 +328,7 @@
     orderInquiryBtn.addEventListener('click', () => {
       if (!selectedPlan || !orderConfirmCheck.checked) return;
       const jotformUrl = 'https://form.jotform.com/261706538285464';
-      const summary = `${selectedPlan.name} (${selectedPlan.durationYears} years, ${selectedPlan.unlimitedDevices ? 'Unlimited devices' : `${selectedPlan.deviceLimit} devices`}) — Final price: ${formatUsdFromCents(selectedPlan.finalPriceCents)} (Save ${formatUsdFromCents(selectedPlan.savingsCents)}, ${selectedPlan.discountPercentage}% long-term discount already included).`;
+      const summary = `${selectedPlan.name} (${formatDuration(selectedPlan)}, ${selectedPlan.unlimitedDevices ? 'Unlimited devices' : `${selectedPlan.deviceLimit} devices`}) — Final price: ${formatUsdFromCents(selectedPlan.finalPriceCents)} (Save ${formatUsdFromCents(selectedPlan.savingsCents)}, ${selectedPlan.discountPercentage}% long-term discount already included).`;
       window.open(jotformUrl, '_blank', 'noopener,noreferrer');
       orderInquiryResult.innerHTML = `
         <strong>Plan inquiry ready:</strong> ${summary}<br />

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HP® India Homepage Clone — Interactive Behavior
+   HP® USA Homepage Clone — Interactive Behavior
    ========================================================================== */
 
 (() => {
@@ -10,137 +10,137 @@
   const SECURITY_URL = IS_SECURITY_PAGE ? 'index.html' : `${BASE_PATH}security/index.html`;
 
   /* ------------------------------------------------------------------------
-     1. Exact HP India Mega-Menu Data (with downloaded local thumbnails)
+     1. Exact HP USA Mega-Menu Data (with downloaded local thumbnails)
      ------------------------------------------------------------------------ */
   const MEGA_MENUS = {
     laptops: {
       label: 'Laptops',
       deals: {
         text: 'Laptop Deals',
-        href: 'https://www.hp.com/in-en/shop/laptops-tablets/laptop-promotions.html',
+        href: 'https://www.hp.com/us-en/shop/laptops-tablets/laptop-promotions.html',
       },
       featured: [
-        { text: 'OmniPad 12', href: 'https://www.hp.com/in-en/laptops/home-laptops/omnipad.html' },
-        { text: 'Copilot+ PCs', href: 'https://www.hp.com/in-en/software/microsoft-copilot-pcs-for-business.html' },
-        { text: 'AI PCs', href: 'https://www.hp.com/in-en/ai-solutions/next-gen-ai-pcs.html' },
-        { text: 'Explore All Laptops', href: 'https://www.hp.com/in-en/shop/hp-laptops' },
+        { text: 'OmniPad 12', href: 'https://www.hp.com/us-en/laptops/home-laptops/omnipad.html' },
+        { text: 'Copilot+ PCs', href: 'https://www.hp.com/us-en/software/microsoft-copilot-pcs-for-business.html' },
+        { text: 'AI PCs', href: 'https://www.hp.com/us-en/ai-solutions/next-gen-ai-pcs.html' },
+        { text: 'Explore All Laptops', href: 'https://www.hp.com/us-en/shop/hp-laptops' },
       ],
       categories: [
-        { text: 'Laptops for Home', img: 'assets/menu/laptops-for-home.jpg', href: 'https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops.html' },
-        { text: 'Laptops for Work', img: 'assets/menu/laptops-for-work.jpg', href: 'https://www.hp.com/in-en/shop/laptops-tablets/business-laptops.html' },
-        { text: 'Mobile Workstations', img: 'assets/menu/mobile-workstations.jpg', href: 'https://www.hp.com/in-en/workstations.html' },
-        { text: 'Laptops for Gaming', img: 'assets/menu/laptops-for-gaming.jpg', href: 'https://www.hp.com/in-en/shop/gaming-laptops' },
+        { text: 'Laptops for Home', img: 'assets/menu/laptops-for-home.jpg', href: 'https://www.hp.com/us-en/shop/laptops-tablets/personal-laptops.html' },
+        { text: 'Laptops for Work', img: 'assets/menu/laptops-for-work.jpg', href: 'https://www.hp.com/us-en/shop/laptops-tablets/business-laptops.html' },
+        { text: 'Mobile Workstations', img: 'assets/menu/mobile-workstations.jpg', href: 'https://www.hp.com/us-en/workstations.html' },
+        { text: 'Laptops for Gaming', img: 'assets/menu/laptops-for-gaming.jpg', href: 'https://www.hp.com/us-en/shop/gaming-laptops' },
       ],
     },
     desktops: {
       label: 'Desktops',
       deals: {
         text: 'Desktop Deals',
-        href: 'https://www.hp.com/in-en/shop/desktops/desktop-promotions.html',
+        href: 'https://www.hp.com/us-en/shop/desktops/desktop-promotions.html',
       },
       featured: [
-        { text: 'AI Workstations', href: 'https://www.hp.com/in-en/workstations.html' },
-        { text: 'Copilot+ PCs', href: 'https://www.hp.com/in-en/software/microsoft-copilot-pcs-for-business.html' },
-        { text: 'Monitors', href: 'https://www.hp.com/in-en/shop/monitors.html' },
-        { text: 'Explore All Desktops', href: 'https://www.hp.com/in-en/shop/hp-desktop-family' },
+        { text: 'AI Workstations', href: 'https://www.hp.com/us-en/workstations.html' },
+        { text: 'Copilot+ PCs', href: 'https://www.hp.com/us-en/software/microsoft-copilot-pcs-for-business.html' },
+        { text: 'Monitors', href: 'https://www.hp.com/us-en/shop/monitors.html' },
+        { text: 'Explore All Desktops', href: 'https://www.hp.com/us-en/shop/hp-desktop-family' },
       ],
       categories: [
-        { text: 'Desktops for Home', img: 'assets/menu/desktops-for-home.jpg', href: 'https://www.hp.com/in-en/shop/desktops/home-desktops.html' },
-        { text: 'Desktops for Work', img: 'assets/menu/desktops-for-work.jpg', href: 'https://www.hp.com/in-en/shop/desktops/business-desktops.html' },
-        { text: 'Workstations', img: 'assets/menu/workstations.jpg', href: 'https://www.hp.com/in-en/workstations.html' },
-        { text: 'Desktops for Gaming', img: 'assets/menu/desktops-for-gaming.jpg', href: 'https://www.hp.com/in-en/shop/desktops.html' },
+        { text: 'Desktops for Home', img: 'assets/menu/desktops-for-home.jpg', href: 'https://www.hp.com/us-en/shop/desktops/home-desktops.html' },
+        { text: 'Desktops for Work', img: 'assets/menu/desktops-for-work.jpg', href: 'https://www.hp.com/us-en/shop/desktops/business-desktops.html' },
+        { text: 'Workstations', img: 'assets/menu/workstations.jpg', href: 'https://www.hp.com/us-en/workstations.html' },
+        { text: 'Desktops for Gaming', img: 'assets/menu/desktops-for-gaming.jpg', href: 'https://www.hp.com/us-en/shop/desktops.html' },
       ],
     },
     printers: {
       label: 'Printers',
       deals: {
         text: 'Printer Deals',
-        href: 'https://www.hp.com/in-en/shop/printers/printer-promotions.html',
+        href: 'https://www.hp.com/us-en/shop/printers/printer-promotions.html',
       },
       featured: [
-        { text: 'Smart Tank', href: 'https://www.hp.com/in-en/printers/smart-tank.html' },
-        { text: 'Laser Printers', href: 'https://www.hp.com/in-en/shop/printers/laser-printers.html' },
+        { text: 'Smart Tank', href: 'https://www.hp.com/us-en/printers/smart-tank.html' },
+        { text: 'Laser Printers', href: 'https://www.hp.com/us-en/shop/printers/laser-printers.html' },
         { text: 'Print Learn Center', href: 'https://www.printlearncenter.com/' },
-        { text: 'Explore All Printers', href: 'https://www.hp.com/in-en/shop/hp-print-family' },
+        { text: 'Explore All Printers', href: 'https://www.hp.com/us-en/shop/hp-print-family' },
       ],
       categories: [
-        { text: 'Printers for Home', img: 'assets/menu/printers-for-home.jpg', href: 'https://www.hp.com/in-en/shop/printers/home-and-home-office-printers.html' },
-        { text: 'Printers for Work', img: 'assets/menu/printers-for-work.jpg', href: 'https://www.hp.com/in-en/shop/printers/business-printers.html' },
-        { text: 'Ink, Toner & Paper', img: 'assets/menu/ink-toner-and-paper.jpg', href: 'https://www.hp.com/in-en/shop/ink-toner-paper' },
-        { text: 'Large Format Printers & Plotters', img: 'assets/menu/large-format-printers.jpg', href: 'https://www.hp.com/in-en/printers/large-format.html' },
+        { text: 'Printers for Home', img: 'assets/menu/printers-for-home.jpg', href: 'https://www.hp.com/us-en/shop/printers/home-and-home-office-printers.html' },
+        { text: 'Printers for Work', img: 'assets/menu/printers-for-work.jpg', href: 'https://www.hp.com/us-en/shop/printers/business-printers.html' },
+        { text: 'Ink, Toner & Paper', img: 'assets/menu/ink-toner-and-paper.jpg', href: 'https://www.hp.com/us-en/shop/ink-toner-paper' },
+        { text: 'Large Format Printers & Plotters', img: 'assets/menu/large-format-printers.jpg', href: 'https://www.hp.com/us-en/printers/large-format.html' },
       ],
     },
     accessories: {
       label: 'Accessories',
       deals: {
         text: 'Weekly Deals',
-        href: 'https://www.hp.com/in-en/shop/accessories.html?product_list_order=mrp_discount_percent',
+        href: 'https://www.hp.com/us-en/shop/accessories.html?product_list_order=mrp_discount_percent',
       },
       featured: [
-        { text: 'Poly Collaboration', href: 'https://www.hp.com/in-en/poly/headsets.html' },
+        { text: 'Poly Collaboration', href: 'https://www.hp.com/us-en/poly/headsets.html' },
         { text: 'HyperX', href: 'https://row.hyperx.com/' },
-        { text: 'Monitors', href: 'https://www.hp.com/in-en/shop/monitors.html' },
-        { text: 'Explore All Accessories', href: 'https://www.hp.com/in-en/shop/hp-accessories' },
+        { text: 'Monitors', href: 'https://www.hp.com/us-en/shop/monitors.html' },
+        { text: 'Explore All Accessories', href: 'https://www.hp.com/us-en/shop/hp-accessories' },
       ],
       categories: [
-        { text: 'Computer Accessories', img: 'assets/menu/computer-accessories.jpg', href: 'https://www.hp.com/in-en/monitors-accessories/computer-accessories.html' },
-        { text: 'Gaming Accessories', img: 'assets/menu/gaming-accessories.jpg', href: 'https://www.hp.com/in-en/shop/accessories.html' },
-        { text: 'Video & Voice Accessories', img: 'assets/menu/video-and-voice-accessories.jpg', href: 'https://www.hp.com/in-en/poly/headsets.html' },
-        { text: 'Care Packs & Services', img: 'assets/menu/carepacks-and-services.jpg', href: 'https://www.hp.com/in-en/services/consumer/services-overview.html' },
+        { text: 'Computer Accessories', img: 'assets/menu/computer-accessories.jpg', href: 'https://www.hp.com/us-en/monitors-accessories/computer-accessories.html' },
+        { text: 'Gaming Accessories', img: 'assets/menu/gaming-accessories.jpg', href: 'https://www.hp.com/us-en/shop/accessories.html' },
+        { text: 'Video & Voice Accessories', img: 'assets/menu/video-and-voice-accessories.jpg', href: 'https://www.hp.com/us-en/poly/headsets.html' },
+        { text: 'Care Packs & Services', img: 'assets/menu/carepacks-and-services.jpg', href: 'https://www.hp.com/us-en/services/consumer/services-overview.html' },
       ],
     },
     business: {
       label: 'Business Solutions',
       deals: null,
       featured: [
-        { text: 'Workforce Experience Platform', href: 'https://www.hp.com/in-en/solutions/future-of-work.html' },
-        { text: 'HP Z Workstations & Solutions', href: 'https://www.hp.com/in-en/workstations.html' },
-        { text: 'Small & Medium Business', href: 'https://www.hp.com/in-en/shop/hp-business-advantage' },
-        { text: 'The Future of Work', href: 'https://www.hp.com/in-en/solutions/future-of-work.html' },
+        { text: 'Workforce Experience Platform', href: 'https://www.hp.com/us-en/solutions/future-of-work.html' },
+        { text: 'HP Z Workstations & Solutions', href: 'https://www.hp.com/us-en/workstations.html' },
+        { text: 'Small & Medium Business', href: 'https://www.hp.com/us-en/shop/hp-business-advantage' },
+        { text: 'The Future of Work', href: 'https://www.hp.com/us-en/solutions/future-of-work.html' },
       ],
       categories: [
-        { text: 'Software & Services', img: 'assets/menu/commercial-solutions.jpg', href: 'https://www.hp.com/in-en/business-solutions/services-solutions.html' },
-        { text: 'Computers', img: 'assets/menu/business-computers.jpg', href: 'https://www.hp.com/in-en/business/hp-for-business.html' },
-        { text: 'Printers & Digital Presses', img: 'assets/menu/business-printing.jpg', href: 'https://www.hp.com/in-en/printers/business-printers.html' },
-        { text: 'Poly Collaboration', img: 'assets/menu/poly-collaboration.png', href: 'https://www.hp.com/in-en/poly/headsets.html' },
+        { text: 'Software & Services', img: 'assets/menu/commercial-solutions.jpg', href: 'https://www.hp.com/us-en/business-solutions/services-solutions.html' },
+        { text: 'Computers', img: 'assets/menu/business-computers.jpg', href: 'https://www.hp.com/us-en/business/hp-for-business.html' },
+        { text: 'Printers & Digital Presses', img: 'assets/menu/business-printing.jpg', href: 'https://www.hp.com/us-en/printers/business-printers.html' },
+        { text: 'Poly Collaboration', img: 'assets/menu/poly-collaboration.png', href: 'https://www.hp.com/us-en/poly/headsets.html' },
       ],
     },
     support: {
       label: 'Support',
       deals: null,
       featured: [
-        { text: 'Support by Product', href: 'https://support.hp.com/in-en/' },
+        { text: 'Support by Product', href: 'https://support.hp.com/us-en/' },
         { text: 'Parts Store', href: 'https://parts.hp.com/' },
-        { text: 'Support Services', href: 'https://www.hp.com/in-en/services/consumer/services-overview.html' },
+        { text: 'Support Services', href: 'https://www.hp.com/us-en/services/consumer/services-overview.html' },
       ],
       categories: [
-        { text: 'Support & Troubleshooting', img: 'assets/menu/support-troubleshooting.jpg', href: 'https://support.hp.com/in-en/' },
-        { text: 'Software & Drivers', img: 'assets/menu/software-drivers.jpg', href: 'https://support.hp.com/in-en/drivers' },
-        { text: 'Check Warranty', img: 'assets/menu/check-warranty.jpg', href: 'https://support.hp.com/in-en/check-warranty' },
-        { text: 'Contact Us', img: 'assets/menu/contact-us.jpg', href: 'https://www.hp.com/in-en/contact-hp/contact.html' },
+        { text: 'Support & Troubleshooting', img: 'assets/menu/support-troubleshooting.jpg', href: 'https://support.hp.com/us-en/' },
+        { text: 'Software & Drivers', img: 'assets/menu/software-drivers.jpg', href: 'https://support.hp.com/us-en/drivers' },
+        { text: 'Check Warranty', img: 'assets/menu/check-warranty.jpg', href: 'https://support.hp.com/us-en/check-warranty' },
+        { text: 'Contact Us', img: 'assets/menu/contact-us.jpg', href: 'https://www.hp.com/us-en/contact-hp/contact.html' },
       ],
     },
   };
 
   /* Search Catalog */
   const SEARCH_ITEMS = [
-    { title: 'HP OmniBook 5 14” AI PC', cat: 'Laptop', href: 'https://www.hp.com/in-en/laptops/home-laptops/omnibook/omnibook-5-ai-pc/omnibook-5-14-ai-laptop.html' },
-    { title: 'HP OmniBook 3', cat: 'Laptop', href: 'https://www.hp.com/in-en/shop/listings/laptops?os=windows-11-home&subbrand=omnibook-3' },
-    { title: 'Holiday Laptop Deals', cat: 'Deals', href: 'https://www.hp.com/in-en/shop/laptops-tablets/laptop-promotions.html' },
-    { title: 'HP Smart Tank Printers', cat: 'Printer', href: 'https://www.hp.com/in-en/printers/smart-tank.html' },
-    { title: 'HP Poly Headsets', cat: 'Accessory', href: 'https://www.hp.com/in-en/poly/headsets.html' },
-    { title: 'Gaming PCs (OMEN & Victus)', cat: 'Gaming', href: 'https://www.hp.com/in-en/shop/gaming-laptops' },
-    { title: 'HP Monitors', cat: 'Display', href: 'https://www.hp.com/in-en/shop/monitors.html' },
-    { title: 'Ink, Toner & Paper', cat: 'Supplies', href: 'https://www.hp.com/in-en/shop/ink-toner-paper' },
+    { title: 'HP OmniBook 5 14” AI PC', cat: 'Laptop', href: 'https://www.hp.com/us-en/laptops/home-laptops/omnibook/omnibook-5-ai-pc/omnibook-5-14-ai-laptop.html' },
+    { title: 'HP OmniBook 3', cat: 'Laptop', href: 'https://www.hp.com/us-en/shop/listings/laptops?os=windows-11-home&subbrand=omnibook-3' },
+    { title: 'Holiday Laptop Deals', cat: 'Deals', href: 'https://www.hp.com/us-en/shop/laptops-tablets/laptop-promotions.html' },
+    { title: 'HP Smart Tank Printers', cat: 'Printer', href: 'https://www.hp.com/us-en/printers/smart-tank.html' },
+    { title: 'HP Poly Headsets', cat: 'Accessory', href: 'https://www.hp.com/us-en/poly/headsets.html' },
+    { title: 'Gaming PCs (OMEN & Victus)', cat: 'Gaming', href: 'https://www.hp.com/us-en/shop/gaming-laptops' },
+    { title: 'HP Monitors', cat: 'Display', href: 'https://www.hp.com/us-en/shop/monitors.html' },
+    { title: 'Ink, Toner & Paper', cat: 'Supplies', href: 'https://www.hp.com/us-en/shop/ink-toner-paper' },
     { title: 'HP World Stores', cat: 'Retail', href: 'https://www.hpworldstores.in/' },
-    { title: 'HP Advantage for SMB', cat: 'Business', href: 'https://www.hp.com/in-en/shop/hp-business-advantage' },
-    { title: 'Scuderia Ferrari HP Austin Livery', cat: 'Partnership', href: 'https://www.hp.com/in-en/partnerships/scuderia-ferrari-hp/livery.html' },
-    { title: 'Download Software & Drivers', cat: 'Support', href: 'https://support.hp.com/in-en/drivers' },
-    { title: 'Check Warranty Status', cat: 'Support', href: 'https://support.hp.com/in-en/check-warranty' },
+    { title: 'HP Advantage for SMB', cat: 'Business', href: 'https://www.hp.com/us-en/shop/hp-business-advantage' },
+    { title: 'Scuderia Ferrari HP Austin Livery', cat: 'Partnership', href: 'https://www.hp.com/us-en/partnerships/scuderia-ferrari-hp/livery.html' },
+    { title: 'Download Software & Drivers', cat: 'Support', href: 'https://support.hp.com/us-en/drivers' },
+    { title: 'Check Warranty Status', cat: 'Support', href: 'https://support.hp.com/us-en/check-warranty' },
     { title: 'Security & Long-Term Support Plans', cat: 'Security', href: SECURITY_URL },
-    { title: 'Basic Plan — 5 Years Support', cat: 'Security', href: `${SECURITY_URL}#plan-basic` },
-    { title: 'Standard Plan — 10 Years Support', cat: 'Security', href: `${SECURITY_URL}#plan-standard` },
-    { title: 'Advance Plan — 15 Years Support', cat: 'Security', href: `${SECURITY_URL}#plan-advance` },
+    { title: 'Basic Plan — 10 Years Support', cat: 'Security', href: `${SECURITY_URL}#plan-basic` },
+    { title: 'Standard Plan — 15 Years Support', cat: 'Security', href: `${SECURITY_URL}#plan-standard` },
+    { title: 'Advance Plan — Lifetime Support', cat: 'Security', href: `${SECURITY_URL}#plan-advance` },
     { title: '2025 Sustainability Progress Report', cat: 'News', href: 'https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c09282379' },
   ];
 
@@ -294,7 +294,7 @@
       (item) => item.title.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q)
     );
     if (matches.length === 0) {
-      searchDropdown.innerHTML = `<div class="search-dropdown__empty">No quick matches for “${q}”. Press Enter to search HP India.</div>`;
+      searchDropdown.innerHTML = `<div class="search-dropdown__empty">No quick matches for “${q}”. Press Enter to search HP USA.</div>`;
     } else {
       searchDropdown.innerHTML = matches
         .slice(0, 7)
@@ -322,19 +322,19 @@
   searchSubmitBtn.addEventListener('click', () => {
     const q = searchInput.value.trim();
     if (q) {
-      window.open(`https://www.hp.com/in-en/shop/catalogsearch/result/?q=${encodeURIComponent(q)}`, '_blank', 'noopener');
+      window.open(`https://www.hp.com/us-en/shop/catalogsearch/result/?q=${encodeURIComponent(q)}`, '_blank', 'noopener');
     } else {
       searchInput.focus();
     }
   });
   searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && searchInput.value.trim()) {
-      window.open(`https://www.hp.com/in-en/shop/catalogsearch/result/?q=${encodeURIComponent(searchInput.value.trim())}`, '_blank', 'noopener');
+      window.open(`https://www.hp.com/us-en/shop/catalogsearch/result/?q=${encodeURIComponent(searchInput.value.trim())}`, '_blank', 'noopener');
     }
   });
   mobileSearchTrigger.addEventListener('click', () => {
     openMobileNav();
-    showToast('Tap any category to explore HP India products.');
+    showToast('Tap any category to explore HP USA products.');
   });
 
   document.addEventListener('click', (e) => {
