@@ -120,6 +120,25 @@
         { text: 'Contact Us', img: 'assets/menu/contact-us.jpg', href: 'https://www.hp.com/us-en/contact-hp/contact.html' },
       ],
     },
+    security: {
+      label: 'Security',
+      deals: {
+        text: 'Long-Term Savings up to 25% Off',
+        href: `${SECURITY_URL}#pricing-comparison`,
+      },
+      featured: [
+        { text: 'Explore All Support Plans', href: `${SECURITY_URL}#support-plans` },
+        { text: 'Compare Plans & Pricing', href: `${SECURITY_URL}#pricing-comparison` },
+        { text: 'Frequently Asked Questions', href: `${SECURITY_URL}#faq` },
+        { text: 'Contact Support', href: 'https://www.hp.com/us-en/contact-hp/contact.html' },
+      ],
+      categories: [
+        { text: 'Security Overview', meta: 'Devices & printers protected', img: 'assets/menu/security-overview.jpg', href: SECURITY_URL },
+        { text: 'Basic Plan — 10 Years', meta: '$999.99 · Save $250.00', img: 'assets/menu/laptops-for-home.jpg', href: `${SECURITY_URL}#plan-basic` },
+        { text: 'Standard Plan — 15 Years', meta: '$1,499.99 · Save $500.00', img: 'assets/menu/commercial-solutions.jpg', href: `${SECURITY_URL}#plan-standard` },
+        { text: 'Advance Plan — Lifetime', meta: '$2,999.99 · Save $1,000.00', img: 'assets/menu/support-troubleshooting.jpg', href: `${SECURITY_URL}#plan-advance` },
+      ],
+    },
   };
 
   /* Search Catalog */
@@ -145,13 +164,15 @@
   ];
 
   /* ------------------------------------------------------------------------
-     2. Desktop Mega-Menu Logic
+     2. Desktop Mega-Menu Logic (Smooth Hover + Click + Hover-Intent Close)
      ------------------------------------------------------------------------ */
-  const menuItems = document.querySelectorAll('.menu-item');
+  const siteHeader = document.getElementById('siteHeader');
+  const navTriggers = document.querySelectorAll('.menu-item, .menu-item-link[data-menu]');
   const megaDrawer = document.getElementById('megaDrawer');
   const megaContent = document.getElementById('megaDrawerContent');
   const megaBackdrop = document.getElementById('megaBackdrop');
   let activeMenu = null;
+  let closeTimer = null;
 
   function renderMegaMenu(key) {
     const data = MEGA_MENUS[key];
@@ -179,6 +200,7 @@
           <a class="mega-card" href="${c.href}">
             <img src="${BASE_PATH}${c.img}" alt="${c.text}" />
             <span>${c.text}</span>
+            ${c.meta ? `<span class="mega-card__meta">${c.meta}</span>` : ''}
           </a>`
           )
           .join('')}
@@ -186,37 +208,88 @@
     `;
   }
 
+  function cancelScheduledClose() {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
+  function scheduleClose() {
+    cancelScheduledClose();
+    closeTimer = setTimeout(closeMegaMenu, 170);
+  }
+
   function closeMegaMenu() {
+    cancelScheduledClose();
     activeMenu = null;
-    megaDrawer.hidden = true;
-    megaBackdrop.hidden = true;
-    menuItems.forEach((li) => {
-      li.querySelector('.menu-link').setAttribute('aria-expanded', 'false');
+    megaDrawer.classList.remove('is-open');
+    megaBackdrop.classList.remove('is-open');
+    navTriggers.forEach((li) => {
+      const link = li.querySelector('.menu-link');
+      if (link && link.hasAttribute('aria-expanded')) {
+        link.setAttribute('aria-expanded', 'false');
+      }
     });
+    setTimeout(() => {
+      if (!activeMenu) {
+        megaDrawer.hidden = true;
+        megaBackdrop.hidden = true;
+      }
+    }, 220);
   }
 
   function openMegaMenu(key) {
-    if (activeMenu === key) {
-      closeMegaMenu();
-      return;
+    cancelScheduledClose();
+    if (!MEGA_MENUS[key]) return;
+    if (activeMenu !== key) {
+      activeMenu = key;
+      renderMegaMenu(key);
     }
-    activeMenu = key;
-    renderMegaMenu(key);
     megaDrawer.hidden = false;
     megaBackdrop.hidden = false;
-    menuItems.forEach((li) => {
-      const btn = li.querySelector('.menu-link');
-      btn.setAttribute('aria-expanded', li.dataset.menu === key ? 'true' : 'false');
+    requestAnimationFrame(() => {
+      megaDrawer.classList.add('is-open');
+      megaBackdrop.classList.add('is-open');
+    });
+    navTriggers.forEach((li) => {
+      const link = li.querySelector('.menu-link');
+      if (link && link.hasAttribute('aria-expanded')) {
+        link.setAttribute('aria-expanded', li.dataset.menu === key ? 'true' : 'false');
+      }
     });
   }
 
-  menuItems.forEach((li) => {
-    const btn = li.querySelector('.menu-link');
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openMegaMenu(li.dataset.menu);
+  navTriggers.forEach((li) => {
+    const key = li.dataset.menu;
+    const link = li.querySelector('.menu-link');
+    // Hover opens dropdown smoothly (desktop pointer devices)
+    li.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        openMegaMenu(key);
+      }
     });
+    li.addEventListener('mouseleave', () => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        scheduleClose();
+      }
+    });
+    // Button items toggle on click; Security <a> navigates directly on click
+    if (link && link.tagName === 'BUTTON') {
+      link.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeMenu === key) {
+          closeMegaMenu();
+        } else {
+          openMegaMenu(key);
+        }
+      });
+    }
   });
+
+  megaDrawer.addEventListener('mouseenter', cancelScheduledClose);
+  megaDrawer.addEventListener('mouseleave', scheduleClose);
+  if (siteHeader) {
+    siteHeader.addEventListener('mouseleave', scheduleClose);
+  }
   megaBackdrop.addEventListener('click', closeMegaMenu);
 
   /* ------------------------------------------------------------------------
@@ -227,10 +300,19 @@
   const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
   const mobileNavClose = document.getElementById('mobileNavClose');
 
-  mobileNavBody.innerHTML =
-    Object.entries(MEGA_MENUS)
-      .map(
-        ([, data]) => `
+  mobileNavBody.innerHTML = Object.entries(MEGA_MENUS)
+    .map(
+      ([key, data]) => {
+        if (key === 'security') {
+          return `
+      <div class="mob-group">
+        <a class="mob-group__link${IS_SECURITY_PAGE ? ' is-active' : ''}" href="${SECURITY_URL}"${IS_SECURITY_PAGE ? ' aria-current="page"' : ''}>
+          <span>Security</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 5 5 5-5 5"/></svg>
+        </a>
+      </div>`;
+        }
+        return `
       <div class="mob-group">
         <button type="button" class="mob-group__btn" aria-expanded="false">
           <span>${data.label}</span>
@@ -241,16 +323,10 @@
           ${data.categories.map((c) => `<a href="${c.href}">${c.text}</a>`).join('')}
           ${data.featured.map((f) => `<a href="${f.href}">${f.text}</a>`).join('')}
         </div>
-      </div>`
-      )
-      .join('') +
-    `
-      <div class="mob-group">
-        <a class="mob-group__link${IS_SECURITY_PAGE ? ' is-active' : ''}" href="${SECURITY_URL}"${IS_SECURITY_PAGE ? ' aria-current="page"' : ''}>
-          <span>Security</span>
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 5 5 5-5 5"/></svg>
-        </a>
       </div>`;
+      }
+    )
+    .join('');
 
   mobileNavBody.querySelectorAll('.mob-group__btn').forEach((btn) => {
     btn.addEventListener('click', () => {

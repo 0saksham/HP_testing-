@@ -50,8 +50,8 @@
             <li class="menu-item" role="none" data-menu="support">
               <button class="menu-link" role="menuitem" aria-expanded="false" aria-controls="megaDrawer">Support</button>
             </li>
-            <li class="menu-item-link" role="none">
-              <a class="menu-link is-active" role="menuitem" href="index.html" aria-current="page">Security</a>
+            <li class="menu-item-link" role="none" data-menu="security">
+              <a class="menu-link is-active" role="menuitem" href="index.html" aria-current="page" aria-haspopup="true" aria-expanded="false" aria-controls="megaDrawer">Security</a>
             </li>
           </ul>
         </nav>
@@ -235,89 +235,13 @@
         </div>
 
         <div class="sec-hero__visual">
-          <!-- Clean HP-styled Vector Security & Connected Devices Illustration -->
-          <svg
-            class="sec-hero__illustration"
-            viewBox="0 0 520 360"
-            role="img"
-            aria-label="Illustration of a security shield protecting a laptop, desktop computer, printer, and connected devices"
-          >
-            <!-- Subtle HP-style diagonal brand stripe background -->
-            <polygon points="340,0 470,0 385,360 255,360" fill="#024ad8" opacity="0.1" />
-            <polygon points="445,0 520,0 520,175 405,360 360,360" fill="#024ad8" opacity="0.16" />
-
-            <!-- Connection lines linking devices to central shield -->
-            <g stroke="#024ad8" stroke-width="2" stroke-dasharray="5 5" opacity="0.55" fill="none">
-              <path d="M132 145 L220 175" />
-              <path d="M388 135 L300 175" />
-              <path d="M148 272 L232 212" />
-              <path d="M372 272 L288 212" />
-            </g>
-
-            <!-- Connected nodes -->
-            <circle cx="176" cy="160" r="4.5" fill="#024ad8" />
-            <circle cx="344" cy="155" r="4.5" fill="#0171ad" />
-            <circle cx="190" cy="242" r="4.5" fill="#0171ad" />
-            <circle cx="330" cy="242" r="4.5" fill="#024ad8" />
-
-            <!-- Laptop Card (Top Left) -->
-            <g transform="translate(52, 92)">
-              <rect width="112" height="82" rx="8" fill="#ffffff" stroke="#d5d9e2" stroke-width="1.5" />
-              <rect x="26" y="20" width="60" height="36" rx="3" fill="#f0f5ff" stroke="#024ad8" stroke-width="2" />
-              <path d="M18 59h76l-5 6H23l-5-6Z" fill="#212237" />
-              <path d="m50 38 5 5 10-10" fill="none" stroke="#0b6b43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-
-            <!-- Desktop Monitor Card (Top Right) -->
-            <g transform="translate(356, 84)">
-              <rect width="112" height="82" rx="8" fill="#ffffff" stroke="#d5d9e2" stroke-width="1.5" />
-              <rect x="26" y="18" width="60" height="38" rx="3" fill="#f0f5ff" stroke="#0171ad" stroke-width="2" />
-              <rect x="52" y="56" width="8" height="7" fill="#212237" />
-              <rect x="40" y="63" width="32" height="4" rx="2" fill="#212237" />
-              <path d="M40 31h32M40 38h22" stroke="#0171ad" stroke-width="2.2" stroke-linecap="round" />
-            </g>
-
-            <!-- Printer Card (Bottom Left) -->
-            <g transform="translate(64, 224)">
-              <rect width="112" height="82" rx="8" fill="#ffffff" stroke="#d5d9e2" stroke-width="1.5" />
-              <rect x="34" y="18" width="44" height="14" rx="2" fill="#f0f5ff" stroke="#212237" stroke-width="1.8" />
-              <rect x="24" y="32" width="64" height="26" rx="4" fill="#212237" />
-              <rect x="34" y="46" width="44" height="18" rx="2" fill="#ffffff" stroke="#d5d9e2" stroke-width="1.5" />
-              <circle cx="76" cy="40" r="3" fill="#0b6b43" />
-              <path d="M42 53h28M42 58h18" stroke="#024ad8" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Connected Device / Mobile Card (Bottom Right) -->
-            <g transform="translate(344, 224)">
-              <rect width="112" height="82" rx="8" fill="#ffffff" stroke="#d5d9e2" stroke-width="1.5" />
-              <rect x="40" y="16" width="32" height="50" rx="5" fill="#f0f5ff" stroke="#212237" stroke-width="2" />
-              <circle cx="56" cy="59" r="2.2" fill="#212237" />
-              <circle cx="56" cy="36" r="9" fill="#e8f5ee" stroke="#0b6b43" stroke-width="1.8" />
-              <path d="m52 36 3 3 5.5-5.5" fill="none" stroke="#0b6b43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-
-            <!-- Central Security Shield -->
-            <g transform="translate(196, 102)">
-              <circle cx="64" cy="76" r="68" fill="#024ad8" opacity="0.08" />
-              <path
-                d="M64 12 L114 32 V74 C114 109 92 135 64 146 C36 135 14 109 14 74 V32 L64 12 Z"
-                fill="#024ad8"
-              />
-              <path
-                d="M64 24 L103 40 V74 C103 102 86 123 64 133 C42 123 25 102 25 74 V40 L64 24 Z"
-                fill="#212237"
-              />
-              <circle cx="64" cy="76" r="25" fill="#e8f5ee" />
-              <path
-                d="M52 76 L60.5 84.5 L77 67"
-                fill="none"
-                stroke="#0b6b43"
-                stroke-width="4.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </g>
-          </svg>
+          <div class="sec-hero__frame">
+            <img
+              class="sec-hero__photo"
+              src="../assets/security-hero.jpg"
+              alt="Security shield protecting a laptop, desktop monitor, wireless printer, and connected devices"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -325,7 +249,7 @@
     <!-- SECTION 2: PRICING COMPARISON TABLE -->
     <section class="sec-section sec-section--alt" id="pricing-comparison" aria-labelledby="compareHeading">
       <div class="container">
-        <div class="sec-section__header sec-section__header--center">
+        <div class="sec-section__header sec-section__header--center reveal">
           <h2 class="sec-heading" id="compareHeading">Long-Term Support Plans — Discounted Pricing</h2>
           <p class="sec-subheading">
             Compare our long-term support plans and choose the coverage that works best for your devices. Long-term discounts are applied automatically, with no coupon required.
@@ -333,7 +257,7 @@
         </div>
 
         <!-- Desktop Semantic Table -->
-        <div class="compare-card">
+        <div class="compare-card reveal">
           <table class="compare-table">
             <thead>
               <tr>
@@ -357,7 +281,7 @@
     <!-- SECTION 3: AUTOMATIC DISCOUNT INFORMATION BANNER -->
     <section class="sec-section sec-section--white" aria-labelledby="discountBannerHeading">
       <div class="container">
-        <div class="discount-banner">
+        <div class="discount-banner reveal">
           <div class="discount-banner__info">
             <span class="discount-banner__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -380,31 +304,40 @@
     <!-- SECTION 4: DETAILED SUPPORT PLAN CARDS -->
     <section class="sec-section sec-section--alt" id="support-plans" aria-labelledby="plansHeading">
       <div class="container">
-        <div class="sec-section__header sec-section__header--center">
+        <div class="sec-section__header sec-section__header--center reveal">
           <h2 class="sec-heading" id="plansHeading">Choose Your Support Plan</h2>
           <p class="sec-subheading">
             Explore the features, device coverage, and long-term savings included with each support plan.
           </p>
         </div>
-        <div class="plans-grid" id="plansGrid"></div>
+        <div class="plans-grid reveal" id="plansGrid"></div>
       </div>
     </section>
 
     <!-- SECTION 5: FREQUENTLY ASKED QUESTIONS -->
     <section class="sec-section sec-section--white" id="faq" aria-labelledby="faqHeading">
       <div class="container">
-        <div class="sec-section__header sec-section__header--center">
+        <div class="sec-section__header sec-section__header--center reveal">
           <h2 class="sec-heading" id="faqHeading">Frequently Asked Questions</h2>
         </div>
-        <div class="faq-list" id="faqList"></div>
+        <div class="faq-toolbar reveal">
+          <div class="faq-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="faqSearch" placeholder="Search questions (e.g., coupon, printer, devices)..." aria-label="Filter frequently asked questions" />
+          </div>
+          <button type="button" class="faq-toggle-all" id="faqToggleAll" aria-pressed="false">Expand all</button>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+        <p class="faq-empty" id="faqEmpty" hidden>No questions match your search. Try a different keyword or clear the filter.</p>
       </div>
     </section>
 
     <!-- SECTION 6: CUSTOMER SUPPORT CALL-TO-ACTION -->
     <section class="sec-section sec-section--news" aria-labelledby="supportCtaHeading">
       <div class="container">
-        <div class="support-cta">
-          <div>
+        <div class="support-cta reveal">
+          <img class="support-cta__bg" src="../assets/menu/security-overview.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <div class="support-cta__copy">
             <h2 id="supportCtaHeading">Need Help Choosing the Right Plan?</h2>
             <p>
               Our support team can help you understand the available features, device coverage, and long-term savings so you can choose a plan that fits your needs.

@@ -71,14 +71,53 @@
   justify-content: center;
 }
 
-.sec-hero__illustration {
+.sec-hero__frame {
+  position: relative;
   width: 100%;
-  max-width: 520px;
-  height: auto;
-  border-radius: 6px;
-  background: var(--surface-hero);
+  max-width: 560px;
+  border-radius: 12px;
+  overflow: hidden;
   border: 1px solid var(--border-light);
-  padding: 20px;
+  background: var(--surface-hero);
+  box-shadow: 0 20px 50px rgba(2, 74, 216, 0.14), 0 4px 16px rgba(0, 0, 0, 0.05);
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.sec-hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.sec-hero__photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sec-hero__frame:hover .sec-hero__photo {
+  transform: scale(1.03);
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* --------------------------------------------------------------------------
@@ -295,6 +334,12 @@
   border-radius: 6px;
   padding: 14px 12px;
   text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.discount-price-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--hp-blue);
+  box-shadow: 0 8px 22px rgba(2, 74, 216, 0.16);
 }
 
 .discount-price-chip__name {
@@ -323,34 +368,98 @@
 }
 
 .plan-card {
+  position: relative;
   background: var(--surface-white);
   border: 1px solid var(--sec-card-border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 20%;
+  transition:
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
+/* Cursor-tracking soft electric-blue radial glow inside card */
+.plan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(2, 74, 216, 0.11),
+    rgba(1, 113, 173, 0.04) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.plan-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top glowing accent line revealed on hover */
+.plan-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0171ad 0%, #024ad8 50%, #3b82f6 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .plan-card:hover {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  border-color: #c7ccd4;
-  transform: translateY(-2px);
+  border-color: rgba(2, 74, 216, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(2, 74, 216, 0.35),
+    0 0 28px rgba(2, 74, 216, 0.22),
+    0 18px 40px rgba(2, 74, 216, 0.14);
+  transform: translateY(-6px);
+}
+
+.plan-card:hover::before {
+  opacity: 1;
+}
+
+.plan-card:hover::after {
+  transform: scaleX(1);
 }
 
 .plan-card--emphasized {
   border: 2px solid var(--hp-blue);
-  box-shadow: 0 8px 26px rgba(2, 74, 216, 0.1);
+  box-shadow: 0 8px 28px rgba(2, 74, 216, 0.12);
+}
+
+.plan-card--emphasized::after {
+  transform: scaleX(1);
 }
 
 .plan-card--emphasized:hover {
-  border-color: var(--hp-blue-hover);
-  box-shadow: 0 14px 34px rgba(2, 74, 216, 0.16);
+  border-color: var(--hp-blue);
+  box-shadow:
+    0 0 0 1px rgba(2, 74, 216, 0.45),
+    0 0 36px rgba(2, 74, 216, 0.3),
+    0 22px 46px rgba(2, 74, 216, 0.18);
 }
 
 .plan-card.is-highlighted {
-  box-shadow: 0 0 0 3px var(--focus-ring), 0 12px 30px rgba(2, 74, 216, 0.16);
+  box-shadow:
+    0 0 0 3px var(--focus-ring),
+    0 0 32px rgba(2, 74, 216, 0.28),
+    0 14px 34px rgba(2, 74, 216, 0.18);
 }
 
 .plan-card__top {
@@ -370,11 +479,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease, color 0.24s ease;
 }
 
 .plan-card:hover .plan-card__icon {
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(2, 74, 216, 0.35);
+  background: var(--hp-blue);
+  color: #fff;
 }
 
 .plan-card--emphasized .plan-card__icon {
@@ -497,24 +609,106 @@
 }
 
 /* --------------------------------------------------------------------------
-   Section 5: FAQ Accordion
+   Section 5: Reactive FAQ Accordion + Search & Expand All
    -------------------------------------------------------------------------- */
+.faq-toolbar {
+  max-width: 880px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.faq-search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  background: var(--surface-white);
+  border: 1px solid var(--sec-card-border);
+  border-radius: 6px;
+  padding: 0 14px;
+  height: 42px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.faq-search svg {
+  color: var(--hp-note);
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+.faq-search:focus-within {
+  border-color: var(--hp-blue);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.faq-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--hp-ink);
+  background: transparent;
+}
+
+.faq-toggle-all {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: 1px solid var(--sec-card-border);
+  background: var(--surface-white);
+  color: var(--hp-blue);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.faq-toggle-all:hover {
+  background: var(--sec-info-bg);
+  border-color: var(--hp-blue);
+  box-shadow: 0 4px 12px rgba(2, 74, 216, 0.12);
+}
+
 .faq-list {
   max-width: 880px;
   margin: 0 auto;
-  border: 1px solid var(--sec-card-border);
-  border-radius: 8px;
-  background: var(--surface-white);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  overflow: visible;
 }
 
-.faq-item + .faq-item {
-  border-top: 1px solid var(--border-light);
+.faq-item {
+  background: var(--surface-white);
+  border: 1px solid var(--sec-card-border);
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: #b7c8f3;
+  box-shadow: 0 6px 18px rgba(2, 74, 216, 0.08);
+  transform: translateY(-1px);
+}
+
+.faq-item.is-open {
+  border-color: #c5d9fc;
+  border-left-color: var(--hp-blue);
+  box-shadow: 0 10px 26px rgba(2, 74, 216, 0.1);
+}
+
+.faq-item.is-filtered-out {
+  display: none;
 }
 
 .faq-trigger {
   width: 100%;
-  background: var(--surface-white);
+  background: transparent;
   border: none;
   padding: 20px 24px;
   display: flex;
@@ -525,52 +719,113 @@
   font-size: 16px;
   font-weight: 500;
   color: var(--hp-black);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .faq-trigger:hover {
+  background: #f8faff;
+  color: var(--hp-blue);
+}
+
+.faq-item.is-open .faq-trigger {
+  color: var(--hp-blue);
+}
+
+.faq-icon-badge {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   background: var(--surface-hero);
   color: var(--hp-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
 }
 
-.faq-trigger svg {
-  flex-shrink: 0;
-  color: var(--hp-blue);
-  transition: transform 0.2s ease;
+.faq-trigger:hover .faq-icon-badge,
+.faq-item.is-open .faq-icon-badge {
+  background: var(--hp-blue);
+  color: #fff;
 }
 
-.faq-trigger[aria-expanded="true"] svg {
-  transform: rotate(180deg);
+.faq-trigger[aria-expanded="true"] .faq-icon-badge {
+  transform: rotate(45deg);
 }
 
+/* Smooth height animation using CSS grid-template-rows */
 .faq-panel {
-  overflow: hidden;
-  transition: max-height 0.25s ease, opacity 0.2s ease;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 
-.faq-panel[hidden] {
-  display: none;
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel__inner {
+  overflow: hidden;
 }
 
 .faq-panel__body {
   padding: 0 24px 22px;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--hp-muted);
 }
 
+.faq-empty {
+  max-width: 880px;
+  margin: 20px auto 0;
+  text-align: center;
+  color: var(--hp-muted);
+  font-size: 15px;
+}
+
 /* --------------------------------------------------------------------------
-   Section 6: Customer Support Call-to-Action (Matches homepage #212237 navy)
+   Section 6: Customer Support Call-to-Action (With subtle banner art)
    -------------------------------------------------------------------------- */
 .support-cta {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-navy);
   color: #fff;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 52px 56px;
   display: grid;
   grid-template-columns: 1.3fr auto;
   gap: 32px;
   align-items: center;
+  box-shadow: 0 18px 40px rgba(33, 34, 55, 0.22);
+}
+
+.support-cta__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.support-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(33, 34, 55, 0.96) 0%, rgba(33, 34, 55, 0.85) 55%, rgba(2, 74, 216, 0.28) 100%);
+  pointer-events: none;
+}
+
+.support-cta__copy,
+.support-cta__actions {
+  position: relative;
+  z-index: 2;
 }
 
 .support-cta h2 {
@@ -815,11 +1070,19 @@
   html {
     scroll-behavior: auto;
   }
+  .sec-hero__frame {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .plan-card,
   .plan-card__icon,
   .compare-table tbody tr,
   .faq-trigger,
-  .faq-trigger svg,
+  .faq-icon-badge,
   .faq-panel {
     transition: none !important;
   }

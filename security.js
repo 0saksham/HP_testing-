@@ -38,7 +38,7 @@
 
   const CHECK_ICON = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 3.8 3.8L16 6"/></svg>`;
   const TAG_ICON = `<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3H4v6.5l7.2 7.2a1.4 1.4 0 0 0 2 0l4-4a1.4 1.4 0 0 0 0-2L10.5 3Z"/><circle cx="7" cy="6" r="0.8" fill="currentColor"/></svg>`;
-  const CHEV_ICON = `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>`;
+  const PLUS_ICON = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>`;
 
   /* ------------------------------------------------------------------------
      1. Smooth scroll helper (respects reduced motion)
@@ -193,17 +193,34 @@
   const plansGrid = document.getElementById('plansGrid');
   if (plansGrid) {
     plansGrid.innerHTML = plans.map(renderPlanCard).join('');
+
+    // Cursor-tracking soft blue glow spotlight on each plan card
+    if (window.matchMedia('(hover: hover)').matches) {
+      plansGrid.querySelectorAll('.plan-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+          card.style.setProperty('--my', `${y.toFixed(1)}%`);
+        });
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
-     5. Render Accessible FAQ Accordion
+     5. Render Reactive FAQ Accordion (Smooth Grid Expand + Filter + Toggle All)
      ------------------------------------------------------------------------ */
   const faqList = document.getElementById('faqList');
+  const faqSearch = document.getElementById('faqSearch');
+  const faqToggleAll = document.getElementById('faqToggleAll');
+  const faqEmpty = document.getElementById('faqEmpty');
+
   if (faqList) {
     faqList.innerHTML = faqs
       .map(
         (faq, idx) => `
-        <div class="faq-item">
+        <div class="faq-item${idx === 0 ? ' is-open' : ''}" data-search-text="${(faq.question + ' ' + faq.answer).toLowerCase().replace(/"/g, '&quot;')}">
           <button
             type="button"
             class="faq-trigger"
@@ -212,28 +229,45 @@
             aria-controls="${faq.id}-panel"
           >
             <span>${faq.question}</span>
-            ${CHEV_ICON}
+            <span class="faq-icon-badge" aria-hidden="true">${PLUS_ICON}</span>
           </button>
           <div
             class="faq-panel"
             id="${faq.id}-panel"
             role="region"
             aria-labelledby="${faq.id}-btn"
-            ${idx === 0 ? '' : 'hidden'}
           >
-            <div class="faq-panel__body">${faq.answer}</div>
+            <div class="faq-panel__inner">
+              <div class="faq-panel__body">${faq.answer}</div>
+            </div>
           </div>
         </div>`
       )
       .join('');
 
+    const items = Array.from(faqList.querySelectorAll('.faq-item'));
     const triggers = Array.from(faqList.querySelectorAll('.faq-trigger'));
+
+    function setItemOpen(item, open) {
+      const btn = item.querySelector('.faq-trigger');
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function syncToggleAllLabel() {
+      if (!faqToggleAll) return;
+      const visibleItems = items.filter((it) => !it.classList.contains('is-filtered-out'));
+      const allOpen = visibleItems.length > 0 && visibleItems.every((it) => it.classList.contains('is-open'));
+      faqToggleAll.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      faqToggleAll.setAttribute('aria-pressed', String(allOpen));
+    }
+
     triggers.forEach((btn, i) => {
       btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        const panel = document.getElementById(btn.getAttribute('aria-controls'));
-        btn.setAttribute('aria-expanded', String(!expanded));
-        panel.hidden = expanded;
+        const item = btn.closest('.faq-item');
+        const nextOpen = !item.classList.contains('is-open');
+        setItemOpen(item, nextOpen);
+        syncToggleAllLabel();
       });
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
@@ -251,6 +285,57 @@
         }
       });
     });
+
+    if (faqToggleAll) {
+      faqToggleAll.addEventListener('click', () => {
+        const visibleItems = items.filter((it) => !it.classList.contains('is-filtered-out'));
+        const shouldOpen = !visibleItems.every((it) => it.classList.contains('is-open'));
+        visibleItems.forEach((it) => setItemOpen(it, shouldOpen));
+        syncToggleAllLabel();
+      });
+    }
+
+    if (faqSearch) {
+      faqSearch.addEventListener('input', () => {
+        const q = faqSearch.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach((item) => {
+          const match = !q || item.dataset.searchText.includes(q);
+          item.classList.toggle('is-filtered-out', !match);
+          if (match) {
+            shown++;
+            if (q) setItemOpen(item, true);
+          }
+        });
+        if (faqEmpty) faqEmpty.hidden = shown > 0;
+        syncToggleAllLabel();
+      });
+    }
+
+    syncToggleAllLabel();
+  }
+
+  /* ------------------------------------------------------------------------
+     5b. Scroll-Reveal Observer (respects prefers-reduced-motion)
+     ------------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
   }
 
   /* ------------------------------------------------------------------------
